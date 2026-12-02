@@ -1,37 +1,31 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { chapters } from '../content/chapters'
+import { useI18n } from 'vue-i18n'
+import { chapters, padOrder } from '../content/chapters'
 import { useCurrentChapter } from '../composables/useCurrentChapter'
+import { useNarrowDisclosure } from '../composables/useNarrowDisclosure'
 
+const { t } = useI18n()
 const { currentId } = useCurrentChapter()
 const disclosure = ref<HTMLDetailsElement | null>(null)
-
-function onSelect() {
-  if (window.matchMedia('(max-width: 959px)').matches) {
-    disclosure.value?.removeAttribute('open')
-  }
-}
-
-function pad(order: number) {
-  return String(order).padStart(2, '0')
-}
+const { closeIfNarrow } = useNarrowDisclosure(disclosure, '(max-width: 959px)')
 </script>
 
 <template>
   <details ref="disclosure" class="toc" open>
-    <summary>Contents</summary>
+    <summary>{{ t('nav.contents') }}</summary>
     <div class="toc-panel">
-      <p class="toc-label">Contents</p>
-      <nav aria-label="Table of contents">
+      <p class="toc-label">{{ t('nav.contents') }}</p>
+      <nav :aria-label="t('nav.contents')">
         <ol>
           <li v-for="chapter in chapters" :key="chapter.id">
             <a
               :href="`#${chapter.id}`"
               :aria-current="currentId === chapter.id ? 'location' : undefined"
-              @click="onSelect"
+              @click="closeIfNarrow"
             >
-              <span class="toc-index">{{ pad(chapter.order) }}</span>
-              <span>{{ chapter.title }}</span>
+              <span class="toc-index">{{ padOrder(chapter.order) }}</span>
+              <span>{{ t(`chapters.${chapter.key}`) }}</span>
             </a>
           </li>
         </ol>

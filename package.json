@@ -10,7 +10,8 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "vue": "^3.5.46"
+    "vue": "^3.5.46",
+    "vue-i18n": "^11.4.24"
   },
   "devDependencies": {
     "@unhead/vue": "^2.1.19",

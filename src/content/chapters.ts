@@ -1,18 +1,30 @@
-export interface ChapterMeta {
+import type { Messages } from '../i18n/schema'
+
+export const chapters = [
+  { id: 'cover', key: 'cover', order: 1 },
+  { id: 'what-it-is', key: 'whatItIs', order: 2 },
+  { id: 'first-hour', key: 'firstHour', order: 3 },
+  { id: 'how-a-city-works', key: 'howACityWorks', order: 4 },
+  { id: 'editions', key: 'editions', order: 5 },
+  { id: 'download', key: 'download', order: 6 },
+  { id: 'mods', key: 'mods', order: 7 },
+  { id: 'cheats', key: 'cheats', order: 8 },
+  { id: 'tips', key: 'tips', order: 9 },
+  { id: 'colophon', key: 'colophon', order: 10 },
+] as const satisfies readonly {
   id: string
-  title: string
+  key: keyof Messages['chapters']
   order: number
+}[]
+
+export type ChapterMeta = (typeof chapters)[number]
+export type ChapterId = ChapterMeta['id']
+export type BodyChapterId = Exclude<ChapterId, 'cover'>
+
+export function padOrder(order: number) {
+  return String(order).padStart(2, '0')
 }
 
-export const chapters: ChapterMeta[] = [
-  { id: 'cover', title: 'Cover and table of contents', order: 1 },
-  { id: 'what-it-is', title: 'What Cities: Skylines is', order: 2 },
-  { id: 'first-hour', title: 'Your first hour', order: 3 },
-  { id: 'the-two-games', title: 'The two games, compared', order: 4 },
-  { id: 'editions', title: 'Editions and expansions', order: 5 },
-  { id: 'download', title: 'Download and store links', order: 6 },
-  { id: 'mods', title: 'Mods', order: 7 },
-  { id: 'cheats', title: 'Cheats and commands', order: 8 },
-  { id: 'tips', title: 'Tips when a city starts to fail', order: 9 },
-  { id: 'colophon', title: 'Colophon', order: 10 },
-]
+export function isChapterId(value: string): value is ChapterId {
+  return chapters.some((chapter) => chapter.id === value)
+}
