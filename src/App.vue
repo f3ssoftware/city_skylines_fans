@@ -1,15 +1,20 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useHead } from '@unhead/vue'
+import { useI18n } from 'vue-i18n'
 import Book from './components/Book.vue'
+import { useLocaleQuery } from './composables/useLocaleQuery'
+
+const { t, locale } = useI18n()
+useLocaleQuery()
 
 useHead({
-  title: 'Cities: Skylines',
-  htmlAttrs: { lang: 'en' },
+  title: computed(() => t('meta.title')),
+  htmlAttrs: { lang: computed(() => locale.value) },
   meta: [
     {
       name: 'description',
-      content:
-        'A fan-made guide to Cities: Skylines and Cities: Skylines II: what the games are, where to buy them, and where mods and cheats live.',
+      content: computed(() => t('meta.description')),
     },
   ],
 })

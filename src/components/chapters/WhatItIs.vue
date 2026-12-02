@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import Chapter from '../Chapter.vue'
-import FigureSlot from '../FigureSlot.vue'
-import { figures, paragraphs } from '../../content/what-it-is'
+import { useI18n } from 'vue-i18n'
+import GameFigure from '../GameFigure.vue'
+
+const { t } = useI18n()
 </script>
 
 <template>
-  <Chapter id="what-it-is" title="What Cities: Skylines is" :order="2">
-    <p v-for="(paragraph, index) in paragraphs" :key="index">{{ paragraph }}</p>
-    <FigureSlot
-      v-for="figure in figures"
-      :key="figure.src"
-      :src="figure.src"
-      :alt="figure.alt"
-      :credit="figure.credit"
-    />
-  </Chapter>
+  <p>{{ t('whatItIs.p0') }}</p>
+  <p>{{ t('whatItIs.p1') }}</p>
+  <GameFigure id="skyline" />
+  <p>{{ t('whatItIs.p2') }}</p>
+  <p>{{ t('whatItIs.p3') }}</p>
+  <GameFigure id="walkway" />
+  <p>{{ t('whatItIs.p4') }}</p>
 </template>

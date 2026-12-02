@@ -1,13 +1,21 @@
 <script setup lang="ts">
-import Chapter from '../Chapter.vue'
-import { intro, steps } from '../../content/first-hour'
+import { useI18n } from 'vue-i18n'
+import GameFigure from '../GameFigure.vue'
+import PanelSwitch from '../PanelSwitch.vue'
+import { stepIds } from '../../content/first-hour'
+import { usePanelItems } from '../../composables/usePanelItems'
+
+const { t } = useI18n()
+const steps = usePanelItems(stepIds, (id) => t(`firstHour.steps.${id}.title`))
 </script>
 
 <template>
-  <Chapter id="first-hour" title="Your first hour" :order="3">
-    <p>{{ intro }}</p>
-    <ol class="steps">
-      <li v-for="(step, index) in steps" :key="index">{{ step }}</li>
-    </ol>
-  </Chapter>
+  <p>{{ t('firstHour.intro') }}</p>
+  <GameFigure id="young" />
+  <PanelSwitch :label="t('firstHour.label')" :items="steps">
+    <template v-for="step in steps" :key="step.id" #[step.id]>
+      <p>{{ t(`firstHour.steps.${step.id}.text`) }}</p>
+      <GameFigure v-if="step.id === 'arrival'" id="bus" />
+    </template>
+  </PanelSwitch>
 </template>
